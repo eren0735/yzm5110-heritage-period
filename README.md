@@ -32,11 +32,12 @@ author"]. `data/labels.csv` (paths, periods, building ids, flags) is included.
 1. Roboflow → the project → generate a version with **no augmentation** (auto-orient only) →
    export as COCO (or folder structure) → unzip into `data/raw/`.
 2. `python prepare_labels.py --src data/raw --out data/labels.csv`
-3. Open `data/labels.csv` and **correct the `building` column by hand**: every photo of the
-   same building must share one id. Write `converted` in `flag` for buildings whose use
-   changed across periods (e.g. a Byzantine church later used as a mosque).
-4. `extract_features.py` also lists near-duplicate photos across buildings in
-   `results/data_checks.json`; merge their ids if they are the same building.
+3. `python extract_features.py --root data/raw --labels data/labels.csv`
+4. `python auto_group_buildings.py --thr 0.92` assigns building ids, erring towards merging:
+   same numbered file stem, same landmark keyword in the file name, or CLIP cosine similarity
+   above 0.92 (same period). Groups are listed in `results/building_groups.txt` for a manual
+   check. Optional: write `converted` in the `flag` column of `data/labels.csv` for buildings
+   whose use changed across periods, then re-run step 4 to copy the flags.
 
 ## Protocol
 

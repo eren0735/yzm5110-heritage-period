@@ -133,7 +133,7 @@ def normalize_period(name):
     """Map a folder or category name such as 'Selçuklu' or 'ottoman-mosques' to a class key."""
     s = re.sub(r"[^a-z]", "", str(name).translate(_TR).lower())
     for key, aliases in _ALIASES.items():
-        if any(s.startswith(a) for a in aliases):
+        if any(a in s for a in aliases):
             return key
     return None
 
